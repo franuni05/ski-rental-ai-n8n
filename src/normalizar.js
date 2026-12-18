@@ -1,0 +1,15 @@
+const raw=$input.first().json;
+const webhook=Object.prototype.hasOwnProperty.call(raw,'body');
+const b=webhook?raw.body:raw;
+const obj=b && typeof b==='object' && !Array.isArray(b)?b:{};
+const q=typeof obj.mensaje==='string'?obj.mensaje.trim():'';
+const id=typeof obj.request_id==='string'?obj.request_id.trim():'';
+const dias=obj.dias??null;
+const errores=[];
+if(!/^[A-Za-z0-9_-]{3,64}$/.test(id))errores.push('request_id inválido');
+if(!q || q.length>1200)errores.push('mensaje debe tener entre 1 y 1200 caracteres');
+if(dias!==null && (!Number.isInteger(dias)||dias<1||dias>30))errores.push('dias debe ser entero de 1 a 30');
+if(obj.producto_id!==undefined && (typeof obj.producto_id!=='string'||obj.producto_id.length>40))errores.push('producto_id inválido');
+if(obj.nivel!==undefined && (typeof obj.nivel!=='string'||obj.nivel.length>40))errores.push('nivel inválido');
+const allowed=['sheet_error','rag_empty','model_invalid','api_error'];
+return [{json:{request_id:id||'SIN-ID',mensaje:q,producto_id:typeof obj.producto_id==='string'?obj.producto_id.trim():'',dias,nivel:typeof obj.nivel==='string'?obj.nivel.trim():'',transport:webhook?'webhook':'subworkflow',_qa:!webhook&&allowed.includes(obj._qa)?obj._qa:'',entrada_valida:errores.length===0,errores}}];

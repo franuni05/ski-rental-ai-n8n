@@ -1,0 +1,5 @@
+{
+  "archivos_revisados": 41,
+  "hallazgos": [],
+  "alcance": "Campos estructurados, borradores embebidos, patrones de secretos, emails y rutas locales. Las capturas requieren revisión visual; no demuestra ausencia universal de secretos."
+}

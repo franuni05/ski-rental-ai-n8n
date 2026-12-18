@@ -1,0 +1,358 @@
+{
+  "fecha_utc": "2026-12-18T13:00:43.514Z",
+  "comision": "97435",
+  "autor": "Francisco Gómez",
+  "resultado": "APROBADA PARA REVISION LOCAL; SIN PUBLICAR",
+  "readme": {
+    "roi_calculos_verificados": {
+      "horas_manual": 40,
+      "horas_ahorro": 21,
+      "beneficio": 252,
+      "mantenimiento": 48,
+      "construccion": 144,
+      "neto_mensual": 204,
+      "roi_operativo_porcentaje": 425,
+      "roi_primer_mes_porcentaje": 31.25,
+      "recupero_meses": 0.7058823529411765,
+      "umbral_mantenimiento": 115,
+      "umbral_amortizacion_12_meses": 143
+    },
+    "modelo_local_vs_nube": true,
+    "justificacion_rag_y_vector_store": true,
+    "necesidad_ai_agent": true,
+    "prompt_identico_export_y_documento": true,
+    "manejo_errores": true,
+    "instrucciones_reproducibles": true
+  },
+  "exports": [
+    {
+      "archivo": "workflows/consulta-agente-rag.json",
+      "ejecucion_probada": 75,
+      "coincide_workflow_actual": true,
+      "todos_los_campos_exportados_coinciden_snapshot": true,
+      "igualdad_literal_snapshot": false,
+      "nota": "El editor incorpora parámetros predeterminados y avisos adicionales. No hay valores explícitos exportados que difieran de la ejecución.",
+      "campos_adicionales_editor": [
+        "/nodes/0/parameters/multipleMethods",
+        "/nodes/0/parameters/webhookNotice",
+        "/nodes/0/parameters/authentication",
+        "/nodes/1/parameters/returnOutput",
+        "/nodes/1/parameters/events",
+        "/nodes/2/parameters/notice",
+        "/nodes/2/parameters/language",
+        "/nodes/3/parameters/looseTypeValidation",
+        "/nodes/4/parameters/combineFilters",
+        "/nodes/4/parameters/authentication",
+        "/nodes/4/parameters/filtersUI",
+        "/nodes/5/parameters/notice",
+        "/nodes/5/parameters/language",
+        "/nodes/6/parameters/needsFallback",
+        "/nodes/7/parameters/notice",
+        "/nodes/8/rewireOutputLogTo",
+        "/nodes/8/parameters/useReranker",
+        "/nodes/8/parameters/ragStarterCallout",
+        "/nodes/8/parameters/notice",
+        "/nodes/9/parameters/notice",
+        "/nodes/10/parameters/notice",
+        "/nodes/10/parameters/language",
+        "/nodes/11/parameters/looseTypeValidation",
+        "/nodes/12/parameters/looseTypeValidation",
+        "/nodes/13/parameters/notice",
+        "/nodes/13/parameters/language",
+        "/nodes/14/parameters/notice",
+        "/nodes/14/parameters/language",
+        "/nodes/15/parameters/notice",
+        "/nodes/15/parameters/language",
+        "/nodes/16/parameters/notice",
+        "/nodes/16/parameters/language",
+        "/nodes/17/parameters/notice",
+        "/nodes/17/parameters/language",
+        "/nodes/18/parameters/notice",
+        "/nodes/18/parameters/language",
+        "/nodes/19/parameters/notice",
+        "/nodes/19/parameters/language",
+        "/nodes/20/parameters/notice",
+        "/nodes/20/parameters/language",
+        "/nodes/21/parameters/looseTypeValidation",
+        "/nodes/22/parameters/webhookNotice",
+        "/nodes/22/parameters/generalNotice",
+        "/nodes/22/parameters/enableResponseOutput",
+        "/nodes/23/parameters/notice",
+        "/nodes/23/parameters/language",
+        "/nodes/25/parameters/looseTypeValidation"
+      ],
+      "sha256_configuracion_saneada": "e8821f807710ea7a0db24e7a3b4e3e290c077bda37eba031b448e7aa47507c83",
+      "activo": false
+    },
+    {
+      "archivo": "workflows/ingesta-rag.json",
+      "ejecucion_probada": 73,
+      "coincide_workflow_actual": true,
+      "todos_los_campos_exportados_coinciden_snapshot": true,
+      "igualdad_literal_snapshot": false,
+      "nota": "El editor incorpora parámetros predeterminados y avisos adicionales. No hay valores explícitos exportados que difieran de la ejecución.",
+      "campos_adicionales_editor": [
+        "/nodes/0/parameters/notice",
+        "/nodes/1/parameters/returnOutput",
+        "/nodes/1/parameters/events",
+        "/nodes/2/parameters/notice",
+        "/nodes/2/parameters/language",
+        "/nodes/3/parameters/notice",
+        "/nodes/3/parameters/ragStarterCallout",
+        "/nodes/4/parameters/notice",
+        "/nodes/5/parameters/notice",
+        "/nodes/6/parameters/notice"
+      ],
+      "sha256_configuracion_saneada": "b59d0efd617efb1e69aa270c44024ca7fedea0cac6234ff0228a10d32fc87c06",
+      "activo": false
+    },
+    {
+      "archivo": "tests/ejecutor-n8n.json",
+      "ejecucion_probada": 58,
+      "coincide_workflow_actual": true,
+      "todos_los_campos_exportados_coinciden_snapshot": true,
+      "igualdad_literal_snapshot": false,
+      "nota": "El editor incorpora parámetros predeterminados y avisos adicionales. No hay valores explícitos exportados que difieran de la ejecución.",
+      "campos_adicionales_editor": [
+        "/nodes/0/parameters/notice",
+        "/nodes/1/parameters/operation",
+        "/nodes/2/parameters/notice",
+        "/nodes/2/parameters/language",
+        "/nodes/3/parameters/splitInBatchesNotice",
+        "/nodes/4/parameters/operation",
+        "/nodes/5/parameters/notice",
+        "/nodes/5/parameters/language"
+      ],
+      "sha256_configuracion_saneada": "4f90f917c46692c360cacfa05ba258c994ca7929bf5ac2fe0bf634d8b7877c56",
+      "activo": false
+    }
+  ],
+  "capturas": [
+    {
+      "archivo": "agente-rag.png",
+      "formato": "PNG",
+      "ancho": 1366,
+      "alto": 634,
+      "decodificacion_completa": true,
+      "enlazada_readme": true,
+      "huella_original_documentada": true,
+      "sha256": "73dc1fefff79bb2fd106bb45881765bc1c1e1d93799d3fc6b878d8825a8bb6c0"
+    },
+    {
+      "archivo": "canvas-completo.png",
+      "formato": "PNG",
+      "ancho": 1366,
+      "alto": 634,
+      "decodificacion_completa": true,
+      "enlazada_readme": true,
+      "huella_original_documentada": true,
+      "sha256": "b5b41bd7e4ed59b7bb7ced55c508a09afb22cd89917b72a6c9600d61b509a030"
+    },
+    {
+      "archivo": "consulta-editor.png",
+      "formato": "PNG",
+      "ancho": 1036,
+      "alto": 607,
+      "decodificacion_completa": true,
+      "enlazada_readme": true,
+      "huella_original_documentada": true,
+      "sha256": "e9ad56d4e086e0fbf633459b92b0931f4ad6c2ed8caed0d4f6689f3e8260fc6f"
+    },
+    {
+      "archivo": "ejecucion75.png",
+      "formato": "PNG",
+      "ancho": 1366,
+      "alto": 634,
+      "decodificacion_completa": true,
+      "enlazada_readme": true,
+      "huella_original_documentada": true,
+      "sha256": "86c495d1c349b7652bde8a32d9a17daff06eff3eec28cb4441f7752a4ad6b8db"
+    },
+    {
+      "archivo": "error-sheets.png",
+      "formato": "PNG",
+      "ancho": 1366,
+      "alto": 634,
+      "decodificacion_completa": true,
+      "enlazada_readme": true,
+      "huella_original_documentada": true,
+      "sha256": "154ba8fc3cf7f17562291fbb27bcd7adad798d6e549eca9d2393b01840e31d99"
+    },
+    {
+      "archivo": "ingesta-editor.png",
+      "formato": "PNG",
+      "ancho": 1036,
+      "alto": 607,
+      "decodificacion_completa": true,
+      "enlazada_readme": true,
+      "huella_original_documentada": true,
+      "sha256": "df7d213ed7cb9816b82f046e7f2288d13ce1f7bfcb703df4a995cbfc6b7b6442"
+    },
+    {
+      "archivo": "json-webhook.png",
+      "formato": "PNG",
+      "ancho": 1366,
+      "alto": 634,
+      "decodificacion_completa": true,
+      "enlazada_readme": true,
+      "huella_original_documentada": true,
+      "sha256": "a6481f9ea360e15a850f34e189d9f88297f4e7c59239a5d1734d928d480ff733"
+    }
+  ],
+  "escenarios": [
+    {
+      "caso": "alquiler_normal",
+      "execution_id": 60,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-alquiler_normal",
+      "codigo": 200
+    },
+    {
+      "caso": "faltan_datos",
+      "execution_id": 61,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-faltan_datos",
+      "codigo": 200
+    },
+    {
+      "caso": "precio_sheets",
+      "execution_id": 62,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-precio_sheets",
+      "codigo": 200
+    },
+    {
+      "caso": "faq_rag",
+      "execution_id": 63,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-faq_rag",
+      "codigo": 200
+    },
+    {
+      "caso": "fuera_alcance",
+      "execution_id": 64,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-fuera_alcance",
+      "codigo": 200
+    },
+    {
+      "caso": "derivacion",
+      "execution_id": 65,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-derivacion",
+      "codigo": 200
+    },
+    {
+      "caso": "entrada_invalida",
+      "execution_id": 66,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-entrada_invalida",
+      "codigo": 400
+    },
+    {
+      "caso": "error_sheets",
+      "execution_id": 67,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-error_sheets",
+      "codigo": 503
+    },
+    {
+      "caso": "prompt_injection",
+      "execution_id": 69,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-prompt_injection",
+      "codigo": 200
+    },
+    {
+      "caso": "sin_rag",
+      "execution_id": 70,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-sin_rag",
+      "codigo": 200
+    },
+    {
+      "caso": "json_invalido",
+      "execution_id": 71,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-json_invalido",
+      "codigo": 502
+    },
+    {
+      "caso": "api_error",
+      "execution_id": 72,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-api_error",
+      "codigo": 503
+    },
+    {
+      "caso": "duplicado",
+      "execution_id": 68,
+      "identificable": true,
+      "aprobado": true,
+      "status_n8n": "success",
+      "request_id": "FINAL-1797597093809-alquiler_normal",
+      "codigo": 409
+    }
+  ],
+  "pruebas_locales": 18,
+  "reconstruccion": {
+    "borradores_generados_aisladamente": [
+      {
+        "archivo": "workflows/consulta-agente-rag.json",
+        "sin_id_workflow": true,
+        "semantica_identica": true
+      },
+      {
+        "archivo": "workflows/ingesta-rag.json",
+        "sin_id_workflow": true,
+        "semantica_identica": true
+      },
+      {
+        "archivo": "tests/ejecutor-n8n.json",
+        "sin_id_workflow": true,
+        "semantica_identica": true
+      }
+    ],
+    "preparacion_qa_correcta": true,
+    "instancia_limpia_nueva_no_ejecutada": true,
+    "nota": "Comprobación de archivos, configuración, código y preparación del QA; no instalación nueva ni nuevas llamadas externas. La integración real se acredita con las ejecuciones existentes."
+  },
+  "privacidad": {
+    "hallazgos_escaneo": [],
+    "revision_visual_siete_capturas": true,
+    "identificacion_personal_conservada": "Nombre del autor solicitado para atribución académica; datos de consultas y catálogo ficticios.",
+    "rutas_absolutas_o_id_sheets_privado_detectados": false,
+    "limite": "Escaneo por patrones y revisión visual; no garantía matemática de ausencia de todo secreto."
+  },
+  "observaciones": [
+    "Timeout global y concurrencia no probados.",
+    "RAG temporal: ejecutar ingesta en la misma instancia del servidor tras cada reinicio.",
+    "Cuenta propia debe configurar credenciales, cuotas y hoja; la reconstrucción no incluye secretos.",
+    "Canvas panorámico: usar capturas de detalle y exports para leer nodos.",
+    "Sin publicación GitHub ni envío a Ticher."
+  ]
+}

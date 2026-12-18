@@ -1,0 +1,31 @@
+{
+  "fecha_utc": "2026-12-18T12:43:21.105Z",
+  "qa_nucleo_identico_al_principal": true,
+  "prompt_documentado_identico": true,
+  "workflows_publicados": false,
+  "ejecucion_http": 75,
+  "http_status": 200,
+  "contrato_seis_campos": true,
+  "nodos_ejecutados": [
+    "Webhook POST",
+    "Normalizar entrada",
+    "IF entrada valida",
+    "Deduplicar request_id",
+    "IF registro correcto",
+    "Google Sheets - Leer catalogo",
+    "Preparar contexto operativo",
+    "Google Gemini",
+    "Consultar FAQ final",
+    "AI Agent",
+    "Validar decision y evidencia",
+    "IF RESPONDER",
+    "Rama responder",
+    "IF responder por Webhook",
+    "Respond to Webhook"
+  ],
+  "productos_leidos": 3,
+  "herramienta_real": [
+    "Consultar_FAQ_final"
+  ],
+  "fragmentos_recuperados": 3
+}

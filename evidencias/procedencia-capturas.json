@@ -1,0 +1,47 @@
+{
+  "fecha_utc": "2026-12-18T12:41:55.879Z",
+  "capturas": [
+    {
+      "archivo": "ingesta-editor.png",
+      "original_sha256": "511fd78702065fed96ab3eb7aebdeb513151eb09e954cb9597b9220fd993fd93",
+      "publico_sha256": "df7d213ed7cb9816b82f046e7f2288d13ce1f7bfcb703df4a995cbfc6b7b6442",
+      "tratamiento": "Recorte de 86 píxeles superiores: pestañas y barra de direcciones. Contenido n8n intacto."
+    },
+    {
+      "archivo": "canvas-completo.png",
+      "original_sha256": "23a4798c2e4ea13af540de4c9837abcbb19f93290863448724c96ff4eee31d49",
+      "publico_sha256": "b5b41bd7e4ed59b7bb7ced55c508a09afb22cd89917b72a6c9600d61b509a030",
+      "tratamiento": "Recorte de 86 píxeles superiores: pestañas y barra de direcciones. Contenido n8n intacto."
+    },
+    {
+      "archivo": "consulta-editor.png",
+      "original_sha256": "a02fb1f4b7832910ef8766683952806a9dcd7ea4e58e943b3296d198909599cc",
+      "publico_sha256": "e9ad56d4e086e0fbf633459b92b0931f4ad6c2ed8caed0d4f6689f3e8260fc6f",
+      "tratamiento": "Recorte de 86 píxeles superiores: pestañas y barra de direcciones. Contenido n8n intacto."
+    },
+    {
+      "archivo": "json-webhook.png",
+      "original_sha256": "bf1745b73acf5f470f986df8328ca139c9816d39e8a6c3ad5590bf65a46162b9",
+      "publico_sha256": "a6481f9ea360e15a850f34e189d9f88297f4e7c59239a5d1734d928d480ff733",
+      "tratamiento": "Recorte de 86 píxeles superiores: pestañas y barra de direcciones. Contenido n8n intacto."
+    },
+    {
+      "archivo": "agente-rag.png",
+      "original_sha256": "964970d84fa52821d9c7ddf5406a80dfbdc30a04c383e7ee78a4afdb399475e9",
+      "publico_sha256": "73dc1fefff79bb2fd106bb45881765bc1c1e1d93799d3fc6b878d8825a8bb6c0",
+      "tratamiento": "Recorte de 86 píxeles superiores: pestañas y barra de direcciones. Contenido n8n intacto."
+    },
+    {
+      "archivo": "error-sheets.png",
+      "original_sha256": "53eba21926672ba406fea21f05a43e2be37b8863fa478bb7953bbce012b30ebc",
+      "publico_sha256": "154ba8fc3cf7f17562291fbb27bcd7adad798d6e549eca9d2393b01840e31d99",
+      "tratamiento": "Recorte de 86 píxeles superiores: pestañas y barra de direcciones. Contenido n8n intacto."
+    },
+    {
+      "archivo": "ejecucion75.png",
+      "original_sha256": "bb0cbb8b5959c50184c38e890ba253bd184c386152b607d552e12f357230fac3",
+      "publico_sha256": "86c495d1c349b7652bde8a32d9a17daff06eff3eec28cb4441f7752a4ad6b8db",
+      "tratamiento": "Recorte de 86 píxeles superiores: pestañas y barra de direcciones. Contenido n8n intacto."
+    }
+  ]
+}

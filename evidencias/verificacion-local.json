@@ -1,0 +1,25 @@
+{
+  "tipo": "Pruebas locales con entradas sintéticas; no acreditan APIs ni ejecución n8n",
+  "fecha": "2026-12-18T12:59:52.462Z",
+  "superadas": 18,
+  "checks": [
+    "workflows/consulta-agente-rag.json: conexiones válidas",
+    "workflows/consulta-agente-rag.json: código compilable",
+    "workflows/consulta-agente-rag.json: sin secretos ni activación",
+    "workflows/ingesta-rag.json: conexiones válidas",
+    "workflows/ingesta-rag.json: código compilable",
+    "workflows/ingesta-rag.json: sin secretos ni activación",
+    "tests/ejecutor-n8n.json: conexiones válidas",
+    "tests/ejecutor-n8n.json: código compilable",
+    "tests/ejecutor-n8n.json: sin secretos ni activación",
+    "Rechaza entrada vacía, días incorrectos y request_id inválido",
+    "Webhook no puede activar fallos de QA",
+    "Subworkflow QA admite únicamente fallos permitidos",
+    "Bloquea JSON inválido y campos adicionales",
+    "Bloquea respuesta sin recuperación real",
+    "Bloquea prompt injection incluso con respuesta válida",
+    "Precio y stock salen del catálogo y no del texto del modelo",
+    "Producto faltante activa solicitud de datos",
+    "Rechaza confirmación comercial no autorizada"
+  ]
+}

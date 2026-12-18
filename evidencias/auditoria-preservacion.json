@@ -1,0 +1,25 @@
+{
+  "fecha_utc": "2026-12-18T12:37:44.441Z",
+  "workflows": [
+    {
+      "id": "DkRPpo9CONW30Lk2",
+      "nombre": "Ski Rental Assistant - Preentrega 2",
+      "configuracion_identica": true
+    },
+    {
+      "id": "7WJPMgfFutDWc2ID",
+      "nombre": "Ski Rental Assistant AI - Preentrega 3",
+      "configuracion_identica": true
+    },
+    {
+      "id": "ea78b4c1cfe2255b",
+      "nombre": "Ski Rental Assistant RAG - P4 - 01 Ingesta",
+      "configuracion_identica": true
+    },
+    {
+      "id": "4ce2b0e4ffbde8b6",
+      "nombre": "Ski Rental Assistant RAG - P4 - 02 Chat",
+      "configuracion_identica": true
+    }
+  ]
+}

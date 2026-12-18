@@ -1,0 +1,4 @@
+producto_id,producto,precio_dia_eur,stock_ficticio,estado,condicion
+SKI-INI,Kit esqui principiante,25,4,activo,DEMO ficticia; no confirma disponibilidad por fecha
+BOT-AD,Botas adulto,12,6,activo,DEMO ficticia; ajuste presencial obligatorio
+CAS-AD,Casco adulto,6,0,activo,DEMO ficticia; sin unidades en este snapshot

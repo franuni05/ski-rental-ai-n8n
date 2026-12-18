@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.log
+node_modules/
+.local/
+tmp/
+*credentials*
+*credenciales*

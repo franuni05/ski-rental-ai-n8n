@@ -1,0 +1,182 @@
+[
+  {
+    "execution_id": 73,
+    "workflow_id": "skifinal97435ing",
+    "status": "success",
+    "inicio_utc": "2026-12-18 12:38:41.254",
+    "fin_utc": "2026-12-18 12:38:43.306",
+    "nodos": [
+      "Iniciar ingesta",
+      "Documento FAQ ficticio",
+      "Data Loader",
+      "Text Splitter",
+      "Insertar conocimiento"
+    ],
+    "salidas": {},
+    "errores_nodos": [],
+    "logica": "ingesta",
+    "fragmentos": 5
+  },
+  {
+    "execution_id": 74,
+    "workflow_id": "skifinal97435main",
+    "status": "success",
+    "inicio_utc": "2026-12-18 12:39:35.017",
+    "fin_utc": "2026-12-18 12:39:35.107",
+    "nodos": [
+      "Webhook POST"
+    ],
+    "salidas": {},
+    "errores_nodos": [],
+    "logica": "qa"
+  },
+  {
+    "execution_id": 75,
+    "workflow_id": "skifinal97435main",
+    "status": "success",
+    "inicio_utc": "2026-12-18 12:40:05.595",
+    "fin_utc": "2026-12-18 12:40:11.876",
+    "nodos": [
+      "Webhook POST",
+      "Normalizar entrada",
+      "IF entrada valida",
+      "Deduplicar request_id",
+      "IF registro correcto",
+      "Google Sheets - Leer catalogo",
+      "Preparar contexto operativo",
+      "Google Gemini",
+      "Consultar FAQ final",
+      "AI Agent",
+      "Validar decision y evidencia",
+      "IF RESPONDER",
+      "Rama responder",
+      "IF responder por Webhook",
+      "Respond to Webhook"
+    ],
+    "salidas": {
+      "Normalizar entrada": [
+        {
+          "request_id": "WEB-1797597605507",
+          "mensaje": "¿Cuál es el precio por día y stock del producto SKI-INI?",
+          "producto_id": "SKI-INI",
+          "dias": null,
+          "nivel": "",
+          "transport": "webhook",
+          "_qa": "",
+          "entrada_valida": true,
+          "errores": []
+        }
+      ],
+      "Google Sheets - Leer catalogo": [
+        {
+          "campos_recibidos": [
+            "row_number",
+            "producto_id",
+            "producto",
+            "precio_dia_eur",
+            "stock_ficticio",
+            "estado",
+            "condicion"
+          ],
+          "error_resumen": "",
+          "producto_id": "SKI-INI",
+          "producto": "Kit esqui principiante",
+          "precio_dia_eur": 25,
+          "stock_ficticio": 4,
+          "estado": "activo",
+          "condicion": "DEMO ficticia; no confirma disponibilidad por fecha"
+        },
+        {
+          "campos_recibidos": [
+            "row_number",
+            "producto_id",
+            "producto",
+            "precio_dia_eur",
+            "stock_ficticio",
+            "estado",
+            "condicion"
+          ],
+          "error_resumen": "",
+          "producto_id": "BOT-AD",
+          "producto": "Botas adulto",
+          "precio_dia_eur": 12,
+          "stock_ficticio": 6,
+          "estado": "activo",
+          "condicion": "DEMO ficticia; ajuste presencial obligatorio"
+        },
+        {
+          "campos_recibidos": [
+            "row_number",
+            "producto_id",
+            "producto",
+            "precio_dia_eur",
+            "stock_ficticio",
+            "estado",
+            "condicion"
+          ],
+          "error_resumen": "",
+          "producto_id": "CAS-AD",
+          "producto": "Casco adulto",
+          "precio_dia_eur": 6,
+          "stock_ficticio": 0,
+          "estado": "activo",
+          "condicion": "DEMO ficticia; sin unidades en este snapshot"
+        }
+      ],
+      "AI Agent": [
+        {
+          "output": "{\"accion\":\"RESPONDER\",\"respuesta\":\"El Kit esqui principiante (SKI-INI) tiene un precio de 25 EUR por día y cuenta con un stock de 4 unidades en esta instantánea de demostración. Recuerde que estos valores son ficticios, no confirman disponibilidad por fecha ni constituyen una reserva.\",\"fuentes\":[\"catalogo-ficticio\",\"faq-alquiler-esqui-v1\"],\"motivo\":\"Se informó el precio y stock del producto solicitado basándose en el catálogo ficticio y la FAQ, aclarando su naturaleza demostrativa.\"}",
+          "herramientas": [
+            "Consultar_FAQ_final"
+          ],
+          "evidencia_rag": [
+            {
+              "fuente": "faq-alquiler-esqui-v1",
+              "fragmento_recuperado": "## FAQ-04 — Principiantes\nPara una primera experiencia se recomienda solicitar orientación presencial sobre esquís, botas, bastones y casco, indicando que se es principiante. El personal debe comprobar el ajuste. Para aprender a esquiar se recomienda acudir a un instructor cualificado; este asistente no sustituye una clase ni proporciona instruccio"
+            },
+            {
+              "fuente": "faq-alquiler-esqui-v1",
+              "fragmento_recuperado": "# Ski Rental AI — FAQ ficticia v1\n\nDocumento didáctico para la Proyecto Final comisión 97435 de Francisco Gómez. Todo el comercio y sus procedimientos son ficticios. No representa a Envalira ni a otro comercio real. No contiene tarifas, horarios ni inventario en tiempo real.\n\n## FAQ-01 — Equipamiento de alquiler\nEn esta demostración ficticia, el ca"
+            },
+            {
+              "fuente": "faq-alquiler-esqui-v1",
+              "fragmento_recuperado": "## FAQ-05 — Precios, horarios y disponibilidad\nEsta FAQ no incluye tarifas ni existencias. Si el workflow entrega una lectura válida de la fuente operativa Catalogo Final, se pueden informar el precio por día y el stock FICTICIOS del producto consultado, indicando que son una instantánea de demostración. Esa lectura no confirma disponibilidad por f"
+            }
+          ]
+        }
+      ],
+      "Validar decision y evidencia": [
+        {
+          "request_id": "WEB-1797597605507",
+          "accion": "RESPONDER",
+          "respuesta": "Demostración ficticia: Kit esqui principiante cuesta 25 EUR por día y el catálogo indica 4 unidades. Es una instantánea de prueba: no confirma disponibilidad por fecha ni una reserva.",
+          "fuentes": [
+            "faq-alquiler-esqui-v1",
+            "catalogo-ficticio"
+          ],
+          "motivo": "Se informó el precio y stock del producto solicitado basándose en el catálogo ficticio y la FAQ, aclarando su naturaleza demostrativa.",
+          "estado": "respondido",
+          "http_status": 200,
+          "transport": "webhook"
+        }
+      ],
+      "Respond to Webhook": [
+        {
+          "request_id": "WEB-1797597605507",
+          "accion": "RESPONDER",
+          "respuesta": "Demostración ficticia: Kit esqui principiante cuesta 25 EUR por día y el catálogo indica 4 unidades. Es una instantánea de prueba: no confirma disponibilidad por fecha ni una reserva.",
+          "fuentes": [
+            "faq-alquiler-esqui-v1",
+            "catalogo-ficticio"
+          ],
+          "motivo": "Se informó el precio y stock del producto solicitado basándose en el catálogo ficticio y la FAQ, aclarando su naturaleza demostrativa.",
+          "estado": "respondido",
+          "http_status": 200,
+          "transport": "webhook"
+        }
+      ]
+    },
+    "errores_nodos": [],
+    "logica": "consulta"
+  }
+]

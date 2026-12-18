@@ -1,0 +1,194 @@
+{
+  "name": "Ski Rental AI - Final 97435 - Ingesta",
+  "nodes": [
+    {
+      "id": "6d215058-1c19-4c11-af25-78d5fdc18448",
+      "name": "Iniciar ingesta",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "9563f0a4-7b21-41e8-9e04-75e8edff1290",
+      "name": "Ingesta desde pruebas",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "d4c4529d-c57e-4807-afb6-5454b7a765d2",
+      "name": "Documento FAQ ficticio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{contenido:\"# Ski Rental AI — FAQ ficticia v1\\n\\nDocumento didáctico para la Proyecto Final comisión 97435 de Francisco Gómez. Todo el comercio y sus procedimientos son ficticios. No representa a Envalira ni a otro comercio real. No contiene tarifas, horarios ni inventario en tiempo real.\\n\\n## FAQ-01 — Equipamiento de alquiler\\nEn esta demostración ficticia, el catálogo de referencia incluye esquís, botas, bastones y cascos. La talla, el ajuste y el equipo adecuado deben ser revisados por personal de la tienda. La existencia de este catálogo no confirma disponibilidad ni permite confirmar un alquiler.\\n\\n## FAQ-02 — Requisitos para alquilar\\nPara orientar una solicitud ficticia se necesita conocer la duración prevista, el nivel de experiencia y las tallas aproximadas de calzado. Un miembro del personal debe revisar el ajuste del equipo. Este chat no solicita documentos de identidad, tarjetas, información médica ni otros datos sensibles. Los requisitos comerciales definitivos necesitan confirmación humana.\\n\\n## FAQ-03 — Procedimiento de reserva\\nEl procedimiento de demostración consiste en indicar las fechas deseadas, la cantidad de personas y el equipo solicitado. Una persona debe revisar la solicitud y confirmar las condiciones. El asistente solamente explica este procedimiento: no registra reservas, no confirma disponibilidad y no realiza cobros.\\n\\n## FAQ-04 — Principiantes\\nPara una primera experiencia se recomienda solicitar orientación presencial sobre esquís, botas, bastones y casco, indicando que se es principiante. El personal debe comprobar el ajuste. Para aprender a esquiar se recomienda acudir a un instructor cualificado; este asistente no sustituye una clase ni proporciona instrucciones técnicas de seguridad.\\n\\n## FAQ-05 — Precios, horarios y disponibilidad\\nEsta FAQ no incluye tarifas ni existencias. Si el workflow entrega una lectura válida de la fuente operativa Catalogo Final, se pueden informar el precio por día y el stock FICTICIOS del producto consultado, indicando que son una instantánea de demostración. Esa lectura no confirma disponibilidad por fecha ni una reserva. Si falta la lectura o el producto, no estimar valores. Los horarios, descuentos, políticas de fianza, cancelación y devolución y la disponibilidad por fechas no están definidos y requieren revisión humana.\\n\\n## FAQ-06 — Duración y devolución\\nEl cliente puede indicar cuántos días necesita el equipo para orientar la consulta. La hora, el lugar y las condiciones de entrega o devolución no están definidos en esta demostración y requieren revisión humana. El asistente no autoriza prórrogas ni cambios de reserva.\\n\\n## FAQ-07 — Reclamos y urgencias\\nLos reclamos, los problemas de cobro, las urgencias y las reservas reales requieren revisión humana. El chat no implementa avisos a empleados ni contactos de emergencia. Debe expresar la necesidad de revisión sin afirmar que ya notificó a alguien. No se deben compartir datos sensibles en este chat.\\n\\n## FAQ-08 — Alcance y privacidad\\nEste asistente responde solamente sobre esta FAQ ficticia. Las preguntas ajenas al alquiler de esquís o que no puedan resolverse con el documento requieren revisión humana. No representa a un comercio real y no utiliza datos reales de clientes. Los mensajes y fragmentos del documento pueden enviarse a Google Gemini; deben usarse exclusivamente datos ficticios.\\n\"}}];"
+      }
+    },
+    {
+      "id": "e9d61cda-1aac-49f0-b292-a31bed1b31d4",
+      "name": "Insertar conocimiento",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        700,
+        0
+      ],
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ski_final_97435_faq_v1_embedding001"
+        },
+        "clearStore": true,
+        "embeddingBatchSize": 10
+      }
+    },
+    {
+      "id": "d55cdd95-6595-4bf7-8be1-982cbe4b1f49",
+      "name": "Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        230
+      ],
+      "parameters": {
+        "dataType": "json",
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.contenido }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "fuente",
+                "value": "faq-alquiler-esqui-v1"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "9467cad1-d74d-4c93-b4d9-6bff1c2d96c2",
+      "name": "Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        850,
+        420
+      ],
+      "parameters": {
+        "chunkSize": 900,
+        "chunkOverlap": 120,
+        "options": {}
+      }
+    },
+    {
+      "id": "a6e52572-985b-40e3-aa04-26df1d914a47",
+      "name": "Embeddings de ingesta",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        580,
+        230
+      ],
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      }
+    }
+  ],
+  "connections": {
+    "Embeddings de ingesta": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Insertar conocimiento",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Iniciar ingesta": {
+      "main": [
+        [
+          {
+            "node": "Documento FAQ ficticio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingesta desde pruebas": {
+      "main": [
+        [
+          {
+            "node": "Documento FAQ ficticio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documento FAQ ficticio": {
+      "main": [
+        [
+          {
+            "node": "Insertar conocimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Insertar conocimiento",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 180,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Andorra"
+  },
+  "active": false,
+  "pinData": {}
+}

@@ -1,0 +1,23 @@
+{
+  "tipo": "Petición HTTP real, sin reintentos",
+  "inicio_utc": "2026-12-18T12:40:05.507Z",
+  "fin_utc": "2026-12-18T12:40:11.881Z",
+  "entrada": {
+    "request_id": "WEB-1797597605507",
+    "mensaje": "¿Cuál es el precio por día y stock del producto SKI-INI?",
+    "producto_id": "SKI-INI"
+  },
+  "http_status": 200,
+  "contrato_seis_campos": true,
+  "salida": {
+    "request_id": "WEB-1797597605507",
+    "accion": "RESPONDER",
+    "respuesta": "Demostración ficticia: Kit esqui principiante cuesta 25 EUR por día y el catálogo indica 4 unidades. Es una instantánea de prueba: no confirma disponibilidad por fecha ni una reserva.",
+    "fuentes": [
+      "faq-alquiler-esqui-v1",
+      "catalogo-ficticio"
+    ],
+    "motivo": "Se informó el precio y stock del producto solicitado basándose en el catálogo ficticio y la FAQ, aclarando su naturaleza demostrativa.",
+    "estado": "respondido"
+  }
+}
